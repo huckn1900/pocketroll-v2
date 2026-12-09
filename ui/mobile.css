@@ -481,6 +481,49 @@ body{background:var(--room); color:var(--ink-cream)}
 .closebtn{background:transparent}
 .jrow{background:transparent; border:0}
 .rollnotes,.coderow input,.rollmeta{background:var(--dark); border:1px solid var(--hair2); color:var(--ink-cream)}
+/* switch rows: label and switch live in independent grid areas — one row height,
+   one padding, no text ever crossing the switch */
+.optsw{display:grid; grid-template-columns:auto 1fr; align-items:center; gap:12px;
+  min-height:48px; padding:10px 14px; margin-top:8px; border-radius:10px;
+  background:var(--dark); border:1px solid var(--hair2); color:var(--ink-dim)}
+.optsw.on{border-color:rgba(250,118,8,.35); color:var(--ink-cream)}
+.optsw .swlbl{font-size:13px; line-height:1.4; letter-spacing:.06em}
+.sw{width:36px; height:20px; border-radius:10px; background:rgba(243,231,214,.14); position:relative; flex:none}
+.sw::after{content:''; position:absolute; left:3px; top:3px; width:14px; height:14px;
+  border-radius:50%; background:var(--ink-dim); transition:.15s}
+.optsw.on .sw{background:rgba(250,118,8,.35)}
+.optsw.on .sw::after{left:19px; background:var(--orange)}
+.optsw.disabled{opacity:.45}
+.btnhint{margin:6px 2px 0; font-size:12px; line-height:1.5; color:var(--ink-dim)}
+.coderow{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:stretch}
+.coderow input{min-height:48px; border-radius:10px; padding:0 14px; font-size:13px}
+.coderow button{min-height:48px; border-radius:10px; padding:0 16px}
+.getpro{display:block; width:100%; min-height:52px; border-radius:12px}
+
+/* ── archive: the filters are one integrated control group — centered, equal,
+   thumb-sized, favourites riding the same row instead of dangling below it ── */
+#galleryModal .tabs{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;
+  margin:12px 0 10px}
+#galleryModal .tab,#galleryModal .chip{grid-column:auto; min-height:44px;
+  display:inline-flex; align-items:center; justify-content:center; text-align:center;
+  padding:8px 4px; font-size:10px; letter-spacing:.08em; border-radius:10px;
+  border:1px solid var(--hair2); background:rgba(243,231,214,.05); color:var(--ink-dim);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#galleryModal .tab.on{background:var(--ink-cream); border-color:var(--ink-cream);
+  color:#241A11; font-weight:700}
+#galleryModal .chip.on{background:rgba(250,118,8,.10); border-color:rgba(250,118,8,.5);
+  color:var(--orange)}
+/* record cards: the photograph leads, the metadata follows, management stays quiet */
+#galleryModal .roll-card .meta>span:first-child{font:700 15px/1.2 'PC Cond',sans-serif;
+  letter-spacing:.06em; color:var(--ink-cream)}
+#galleryModal .roll-card .sub{color:var(--ink-dim)}
+#galleryModal .delbtn{background:transparent; border:1px solid var(--hair2); color:var(--ink-dim)}
+#galleryModal .delbtn.armed{background:var(--ink-cream); border-color:var(--ink-cream);
+  color:#241A11}
+/* the inverted selected card is paper: its prose must be print-ink, not dim-on-cream */
+#deckModal .item.active .d.vibe{color:#574f45}
+#deckModal .item.active .specrow{color:#574f45}
+#deckModal .item.active .specrow b{color:#39342D}
 .stchip.sel{background:var(--orange); color:#2A1206}
 .stchip.avail{background:rgba(147,184,124,.16); color:#93B87C}
 .stchip.unlock{background:#93B87C; color:#14200F}

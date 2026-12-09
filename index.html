@@ -1237,7 +1237,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;m
         <div class="devnote" id="devNote" style="display:none">development runs every exposed frame through developer → stop bath → fixer → wash. it is irreversible: once the roll comes out it is archived, and this camera takes a fresh roll.</div>
         <button class="darkbtn" id="developRoll" style="display:none">DEVELOP ROLL</button>
         <button class="darkbtn" id="sheetBtn" style="display:none">CONTACT SHEET ↓</button>
-        <button class="darkbtn small" id="doorBtn">OPEN BACK DOOR — spool out (undeveloped frames fog)</button>
+        <button class="darkbtn small" id="doorBtn">OPEN BACK DOOR</button>
+        <div class="btnhint">spooling the roll out fogs every undeveloped frame</div>
         <!-- The journal is the roll's notebook, not the app's settings: written by hand, belonging
              to this roll id, editable after development. No geolocation is ever asked — a
              location here is a word the photographer typed, not a measurement. -->
@@ -1412,7 +1413,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;m
     </div>
     <input type="file" id="restoreInput" accept=".json,application/json" hidden>
     <div class="divide"></div>
-    <button class="darkbtn small" id="loadPhoto">SCAN IN A PHOTO — lab-developed through the loaded film</button>
+    <button class="darkbtn small" id="loadPhoto">SCAN IN A PHOTO</button>
+    <div class="btnhint">lab-developed through the loaded film</div>
     <input type="file" id="fileInput" accept="image/*" hidden>
   </div>
 </div>
@@ -1424,25 +1426,33 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;m
     <h2>SETTINGS</h2>
     <div class="note">how the prints come out · licence and pro access</div>
     <h2>PRINT OPTIONS</h2>
-    <div class="optsw" id="optDate"><span class="sw"></span>DATE STAMP</div>
-    <div class="optsw" id="optFlash"><span class="sw"></span>ON-CAMERA FLASH</div>
+    <div class="optsw" id="optDate"><span class="sw"></span><span class="swlbl">DATE STAMP</span></div>
+    <div class="optsw" id="optFlash"><span class="sw"></span><span class="swlbl">ON-CAMERA FLASH</span></div>
     <div class="note" style="margin-top:10px">light leaks follow the film stock · grain follows ISO</div>
     <div class="divide"></div>
     <!-- camera plumbing: the feed is a device resource, so recovery belongs in settings -->
     <h2>CAMERA</h2>
-    <div class="optsw" id="optCamFlip"><span class="sw"></span>FRONT SENSOR (SELF-PORTRAITS)</div>
-    <button class="darkbtn small" id="optCamRetry">RETRY CAMERA — if the browser blocked it, allow camera access, then tap this</button>
+    <div class="optsw" id="optCamFlip"><span class="sw"></span><span class="swlbl">FRONT SENSOR</span></div>
+    <div class="btnhint">the rear sensor flips to a mirror for selfies</div>
+    <h2>CAMERA PERMISSIONS</h2>
+    <button class="darkbtn small" id="optCamRetry">RETRY CAMERA</button>
+    <div class="btnhint">if the browser blocked the camera, allow access, then tap this</div>
     <div class="prohint" id="camState">camera: live feed</div>
     <div class="divide"></div>
     <!-- the booklet is an entry here, not a feature of the camera: reading it never touches
         the roll, the body, or any setting -->
-    <button class="darkbtn small" id="openManual">USER MANUAL — the full booklet: load, shoot, develop, keep</button>
+    <h2>USER MANUAL</h2>
+    <button class="darkbtn small" id="openManual">USER MANUAL</button>
+    <div class="btnhint">the full booklet: load, shoot, develop, keep</div>
     <div class="divide"></div>
     <!-- business: free web demo → Pro unlock US$4.99 one-time (a Payhip license key) →
          expansion packs later. Buying happens on Payhip; the code unlocks THIS app. v65: the
          code is verified by our license service (the store secret never ships), and the unlock
          it returns is a signed credential with a limited offline window — see the manual. -->
+    <h2>PRO PURCHASE</h2>
     <button class="getpro" id="getPro">GET PRO · US$4.99 ONE-TIME</button>
+    <div class="divide"></div>
+    <h2>LICENSE ACTIVATION</h2>
     <div class="coderow"><input id="proCode" placeholder="ENTER YOUR PRO CODE" autocomplete="off"><button class="darkbtn small" id="verifyCode">CHECK CODE</button></div>
     <div class="prohint" id="proStatus">buy once · your code arrives with the receipt · enter it here to unlock every finished film and camera</div>
     <div class="prohint" id="proFacts"></div>
