@@ -1688,8 +1688,11 @@ function canMark(f){
    tag — two marks saying one thing is exactly the confusion the user ruled out. */
 function stateChip(st){
   if (st === 'sel') return '<span class="stchip sel">Selected</span>';
-  if (st === 'unlock') return '<span class="stchip unlock">&#9679; Unlocked</span>';
-  if (st === 'lock') return '<span class="stchip lock">&#128274; Locked · Pro</span>';
+  /* Chips are pure text: the state ink (orange/olive/amber/fog) carries the meaning, so no
+     color emoji or glyph prefix sits inside a monochrome chip — one icon family, no stray
+     pictographs (icon-family rule, audit O5). */
+  if (st === 'unlock') return '<span class="stchip unlock">Unlocked</span>';
+  if (st === 'lock') return '<span class="stchip lock">Locked · Pro</span>';
   if (st === 'soon') return '<span class="stchip soon">Coming Soon</span>';
   return '<span class="stchip avail">Available</span>';
 }

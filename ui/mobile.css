@@ -166,7 +166,7 @@ body::before{opacity:.035}                       /* paper grain, quieter */
 .sheet{background:var(--cream); border-radius:20px 20px 0 0; padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 .closebtn{
   border:1px solid var(--line); background:var(--card); color:var(--brown);
-  border-radius:var(--r-chip); width:40px; height:40px; transition:var(--press);
+  border-radius:var(--r-chip); width:44px; height:44px; transition:var(--press);
 }
 .closebtn:active{background:var(--well); transform:translateY(1px)}
 .divide{border-color:var(--line)}
@@ -243,7 +243,7 @@ body::before{opacity:.035}                       /* paper grain, quieter */
 /* archive */
 .roll-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r-card)}
 .roll-card .meta, .rollmeta b{color:var(--body)}
-.delbtn{border-radius:var(--r-ctl); border:1px solid var(--line); background:var(--card); color:var(--sub); min-height:36px}
+.delbtn{border-radius:var(--r-ctl); border:1px solid var(--line); background:var(--card); color:var(--sub); min-height:44px}
 .delbtn.armed{background:var(--housing); color:var(--on-dark); border-color:var(--housing)}
 .favbtn.on{color:var(--orange)}
 .fmeta{color:var(--sub)}
@@ -288,10 +288,26 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
   outline:2px solid var(--orange); outline-offset:2px;
 }
 .tabs .tab{min-height:44px; display:inline-flex; align-items:center}
-.headbtn{min-height:40px; display:inline-flex; align-items:center}
+.headbtn{min-height:44px; display:inline-flex; align-items:center}
 
 /* narrow phones: keep the dock honest, nothing wraps */
 @media (max-width:360px){
   body{padding-left:var(--s3); padding-right:var(--s3)}
   .brand{font-size:var(--fs-meta)}
+}
+
+/* ── focus must never hide behind the chrome (WCAG 2.4.11, audit O4) ─────────
+   while a sheet is open, everything behind its overlay leaves the tab order
+   (visibility:hidden removes an element from it); nothing changes visually —
+   the overlay already covers all of it. The named offender in 2.4.11 is the
+   sticky footer over focused content; the fixed dock is exactly that. */
+body:has(.modal.open) > *:not(.modal){visibility:hidden}
+
+/* ── reduced motion (WCAG 2.3.3, audit O3): the deck pulse and every transition
+   stop; state changes still happen, they simply arrive without movement ────── */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important; scroll-behavior:auto !important;
+  }
 }
