@@ -903,10 +903,12 @@ function renderViewfinder(){
       /* 70px is the physical floor for the glass: on the shortest real window (an SE-class
          phone with browser bars AND the home-indicator inset) the header, the plate and the
          filmstrip together already spend most of the screen. */
-      const room = Math.max(70, Math.floor(innerHeight - pb - vfTop - statusH - statusMT
+      const statusIn = statusEl ? housing.contains(statusEl) : false;
+      const room = Math.max(70, Math.floor(innerHeight - pb - vfTop
+        - (statusIn ? 0 : statusH + statusMT)
         - (stripEl.offsetHeight + stripMT) - devH));
       if (housing.style.height !== room + 'px') housing.style.height = room + 'px';
-      const glassH = room - padV - metaH;
+      const glassH = room - padV - metaH - (statusIn ? statusH + statusMT : 0);
       // THE HOUSING NEVER NARROWS: the dark box keeps its natural full width and its edges
       // meet the screen's edges on every phone. Only the glass shrinks when the room cannot
       // spare that shape's height — never by flattening: at a narrower width, centred inside

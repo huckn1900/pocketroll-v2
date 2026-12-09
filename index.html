@@ -1119,15 +1119,18 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;m
   </div>
 </div>
 
-<div class="head">
-  <div class="brand">POCKETROLL <span class="num">35</span></div>
-  <div class="right"><button class="headbtn" id="openSettings">SETTINGS</button></div>
-</div>
+<!-- v2 (phase 2.1): no masthead bar. The page opens on the instrument — brand and
+     settings float over the top of the room, above the finder glass (see .stagebar
+     inside .vfbox), the way a camera's own plate sits on the body, not on a website. -->
 
 <!-- viewfinder: the film it is shooting, live feed inside. What appears on the glass is this
      body's own finder design (cameras.json `viewfinder`), not a shared interface. The exposure
      count is not repeated here — the FRAMES LEFT plate below is the only place it is stated. -->
 <div class="vfbox">
+  <div class="stagebar">
+    <div class="brand">POCKETROLL <span class="num">35</span></div>
+    <button class="headbtn" id="openSettings" aria-label="settings">SETTINGS</button>
+  </div>
   <div class="vfmeta"><span class="filmname" id="vfFilm">GOLD 200</span></div>
   <div class="vf-stage" id="vfStage">
     <canvas id="viewfinder"></canvas>
@@ -1143,25 +1146,22 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;m
     <!-- the exposure lock the body in hand really has: the housing states the meter is held -->
     <div class="vf-aelock" id="hudAeLock">AE-L</div>
   </div>
-</div>
-
-<!-- status: two matched dark plates — the frame counter first (the number that answers the
-     shutter), then the body's nameplate with the loaded can. The counter plate carries the
-     whole roll arithmetic: the label at the top, the number filling the middle, and the
-     totals along its bottom edge. -->
-<div class="status">
-  <div class="plate counter" id="counterPlate">
-    <div class="lbl">FRAMES LEFT</div>
-    <div class="num" id="counter">36</div>
-    <div class="foot"><span id="expTotal">OF 36 EXP</span><span id="shotDone">SHOT 00</span></div>
-  </div>
-  <div class="plate">
-    <div class="lbl">CAMERA</div>
-    <div class="model" id="camModel">TRIP 35</div>
-    <div class="filmchip">
-      <span id="filmMark"></span>
-      <span class="fname" id="filmLine">GOLD 200</span>
-      <span class="fiso" id="filmIso">ISO 200</span>
+  <!-- v2: the instrument row lives on the face, in the chin under the glass — the
+       camera front carries its own readouts the way a real body prints them. -->
+  <div class="status">
+    <div class="plate counter" id="counterPlate">
+      <div class="lbl">FRAMES LEFT</div>
+      <div class="num" id="counter">36</div>
+      <div class="foot"><span id="expTotal">OF 36 EXP</span><span id="shotDone">SHOT 00</span></div>
+    </div>
+    <div class="plate">
+      <div class="lbl">CAMERA</div>
+      <div class="model" id="camModel">TRIP 35</div>
+      <div class="filmchip">
+        <span id="filmMark"></span>
+        <span class="fname" id="filmLine">GOLD 200</span>
+        <span class="fiso" id="filmIso">ISO 200</span>
+      </div>
     </div>
   </div>
 </div>
