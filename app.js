@@ -908,7 +908,15 @@ function renderViewfinder(){
         - (statusIn ? 0 : statusH + statusMT)
         - (stripEl.offsetHeight + stripMT) - devH));
       if (housing.style.height !== room + 'px') housing.style.height = room + 'px';
-      const glassH = room - padV - metaH - (statusIn ? statusH + statusMT : 0);
+      /* v2: the face slab carries the stagebar above the glass and the instrument chin
+         below it, and the stage is a shrinkable flex item — so the glass is whatever the
+         fixed-height housing leaves after them. Measure the leftover instead of subtracting
+         a stale list (the old formula missed the stagebar and over-claimed, which let the
+         cap widen the glass into a flat window on short screens). */
+      const barEl = document.querySelector('.stagebar');
+      const barH = (barEl && housing.contains(barEl)) ? barEl.offsetHeight : 0;
+      const chinH = statusIn ? statusH + statusMT : 0;
+      const glassH = Math.max(60, housing.offsetHeight - padV - barH - chinH - metaH);
       // THE HOUSING NEVER NARROWS: the dark box keeps its natural full width and its edges
       // meet the screen's edges on every phone. Only the glass shrinks when the room cannot
       // spare that shape's height — never by flattening: at a narrower width, centred inside
@@ -2175,7 +2183,7 @@ const MANUAL_EDITION = '05';
    shipped with, so a stale cached app says a newer one exists instead of quietly staying
    behind — the user reloads on purpose rather than serving old code forever. BUILD and
    CACHE must be equal in any shipped commit: bump the two together, never apart. */
-const BUILD = 'pocketroll-v65.2';
+const BUILD = 'pocketroll-v65.3';
 async function checkNewVersion(){
   try {
     const res = await fetch('sw.js?cb=' + Date.now(), { cache: 'no-store' }); // a query bypasses the SW

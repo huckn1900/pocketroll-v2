@@ -28,6 +28,7 @@ const DEVICES = [
   { name: 'iPhone 15 / 16', w: 393, h: 852, dpr: 3, ios: true },
   { name: 'iPhone 16 · Safari bars', w: 393, h: 742, dpr: 3, ios: true },
   { name: 'iPhone 17 / 17 Pro', w: 402, h: 874, dpr: 3, ios: true },
+  { name: 'iPhone 16 Pro Max (acceptance)', w: 430, h: 932, dpr: 3, ios: true },
   { name: 'iPhone Air', w: 420, h: 912, dpr: 3, ios: true },
   { name: 'iPhone 17 Pro Max', w: 440, h: 956, dpr: 3, ios: true },
   { name: 'Galaxy S24 / S25', w: 360, h: 780, dpr: 3 },
@@ -122,6 +123,8 @@ const flag = (ok) => ok ? 'ok' : 'FAIL';
 const shapeOk = (a) => a <= 1.36;
 for (const r of rows) {
   if (r.error) { console.log(`${(r.device + '            ').slice(0, 38)} ${r.css}  PROBE ERROR: ${r.error}${r.exceptions && r.exceptions.length ? ' | ' + r.exceptions.join(' | ') : ''}`); continue; }
+  /* debug expressions may return a partial row (no stage/deck/gallery): print it raw and move on */
+  if (!r.stage || !r.deck || !r.gallery) { console.log(`${(r.device + '            ').slice(0, 38)} ${r.css}  DEBUG ${JSON.stringify(r)}`); continue; }
   const geom = r.portrait
     ? `dock ${r.dockInView ? 'ok' : 'FAIL'} shutter ${flag(Math.abs(r.shutterCentreOff) <= 3)} symmetric ${flag(r.symmetric)} strip ${flag(r.stripClearsDock)}`
     : `rail ${flag(r.railOnAppEdge)} rightOfStage ${flag(r.controlsRightOfStage)} railSym ${flag(r.railSymmetric)} strip ${flag(r.stripClearsRail)}`;
@@ -130,7 +133,7 @@ for (const r of rows) {
     + `deck ${flag(r.deck.fits)} tabs ${flag(r.deck.tabsInView)} gallery ${flag(r.gallery.fits)} inset ${flag(!r.insetClash?.count)} minTap ${r.minTapPx} text ${r.smallestText.px}px  ${geom}`);
   if (r.exceptions.length) console.log(`  ! exceptions: ${r.exceptions.join(' | ')}`);
 }
-const bad = rows.filter(r => !r.error && (!r.noScroll || r.overflowX || !r.dockInView || !r.stage.inView || !shapeOk(r.stage.aspect)
+const bad = rows.filter(r => !r.error && r.stage && r.deck && r.gallery && (!r.noScroll || r.overflowX || !r.dockInView || !r.stage.inView || !shapeOk(r.stage.aspect)
   || (r.portrait ? !r.stripClearsDock : !r.stripClearsRail)
   || !r.deck?.fits || !r.deck?.tabsInView || !r.gallery?.fits || !!r.insetClash?.count
   || (r.portrait && (Math.abs(r.shutterCentreOff) > 3 || !r.symmetric))
@@ -147,7 +150,7 @@ if (bad.length) for (const b of bad) console.log(`  problem: ${b.device} → ` +
    legibility limit on a real handset, not a style note */
 const tight = rows.filter(r => !r.error && r.minTapPx !== null && r.minTapPx < 44);
 if (tight.length) console.log(`  tap floor: ${tight.length}/${rows.length} viewports have a control under 44px (smallest ${Math.min(...tight.map(r => r.minTapPx))}px)`);
-const tiny = rows.filter(r => !r.error && r.smallestText.px < 9);
+const tiny = rows.filter(r => !r.error && r.smallestText && r.smallestText.px < 9);
 if (tiny.length) console.log(`  small print: ${tiny.length}/${rows.length} viewports render text at ${Math.min(...tiny.map(r => r.smallestText.px))}px (${tiny[0].smallestText.where})`);
 console.log('\nfull json:\n' + JSON.stringify(rows));
 

@@ -5,7 +5,18 @@
    every visual decision on phones. Mobile is the only target: portrait phones
    first, one-handed reach, safe areas, 44px touch floor.
 
-   DESIGN LANGUAGE — premium analog photography:
+   TWO LAYERS, READ TOP TO BOTTOM:
+   1. V1 BASE LAYER (this header's colour system, down to the "V2 —" marker):
+      the cream-paper pass. Still the structural layer — layout, touch floors,
+      focus-clearance, reduced-motion, sheet mechanics. Its cream palette is
+      NO LONGER the page language; see layer 2.
+   2. V2 LAYER (the "V2 — the darkroom language" block at the end of this file,
+      plus the v2 :root tokens): THE CURRENT LANGUAGE, owner-approved. Warm
+      darkroom black ground, face slab / well / floating island materials,
+      cream ink print, paper reserved for ritual surfaces. Where the two layers
+      disagree, layer 2 wins — it is loaded later and overrides by order.
+
+   V1 BASE LANGUAGE (kept for the record, superseded by the V2 block):
      warm cream paper, deep brown camera bodies, film-orange for everything the
      thumb asks for, white only for surfaces that must read as clean (inputs,
      cards). No gradients, no drop shadows beyond a 1px press travel, no icon
@@ -349,7 +360,7 @@ body{background:var(--room); color:var(--ink-cream)}
 .stagebar .brand{font:700 var(--fs-label)/1 'PC Cond',sans-serif; letter-spacing:.18em;
   color:var(--ink-cream); opacity:.9}
 .stagebar .brand .num{color:var(--orange)}
-.stagebar .headbtn{min-height:36px; padding:0 12px; border-radius:var(--r-chip);
+.stagebar .headbtn{min-height:44px; padding:0 12px; border-radius:var(--r-chip);
   border:1px solid var(--hair2); background:rgba(13,9,6,.45); color:var(--ink-cream);
   font:700 11px/1 'PC Cond',sans-serif; letter-spacing:.16em}
 .stagebar .headbtn:active{background:rgba(243,231,214,.10)}
@@ -482,3 +493,20 @@ body{background:var(--room); color:var(--ink-cream)}
 .deckpage::-webkit-scrollbar-thumb{background:rgba(243,231,214,.18); border-radius:2px}
 .deckpage::-webkit-scrollbar-track{background:transparent}
 .brandcap{color:var(--ink-dim); border-top-color:var(--hair2)}
+
+/* ── v2 short-viewport and landscape compaction ─────────────────────────────
+   The face slab carries the stagebar above the glass and the instrument chin
+   below it. Where a viewport's own chrome eats the room (safe-area insets on a
+   short phone, landscape height), the chin is the first thing that gives: the
+   glass keeps its shape and the page never scrolls. Content and order are
+   untouched — only the chrome around the glass tightens. */
+@media (max-height:700px){
+  .vfbox{padding:6px 6px 0}
+  .stagebar{padding:4px 6px 6px}
+  .vfbox .status{padding:8px 12px 12px}
+}
+@media (orientation:landscape){
+  .vfbox{padding:6px 6px 0}
+  .stagebar{padding:2px 6px 4px}
+  .vfbox .status{padding:6px 12px 8px}
+}

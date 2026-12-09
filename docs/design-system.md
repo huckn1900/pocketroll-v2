@@ -186,3 +186,27 @@ Components:
 - devmask exempt from the modal focus-clearance visibility rule (z 50 ritual).
 
 Touch floors, reduced motion, focus clearance: unchanged from v1 (44px, 2.3.3, 2.4.11).
+
+### v2 is the current language (owner-approved)
+
+The v2 section below is the live visual language for this branch; the numbered sections
+above describe the v1 base layer (structure, touch floors, safe areas, token discipline)
+which v2 keeps and re-materials. Where the two disagree, v2 wins: it is loaded later in
+`ui/mobile.css` and overrides by order. Do not restyle v2 again without a new owner brief.
+
+## 9. Service Worker precache requirement (production integration gate)
+
+`ui/mobile.css` is NOT yet in `sw.js` SHELL. On this branch that is fine (no service
+worker is installed for the preview; the GH test line serves it as a plain asset). Before
+any production integration, three things must happen together in ONE commit:
+
+1. add `"ui/mobile.css"` to the `SHELL` array in `sw.js` (precache + network-first fetch);
+2. bump `BUILD` in `app.js` and `CACHE` in `sw.js` to the same new value (the invariant:
+   they are equal in every commit; cache-first assets only refresh under a new cache name);
+3. let `scripts/deploy-cloudflare.mjs` derive the upload list from SHELL as it already does
+   (never hardcode the list; CF Pages answers 200 + index.html for missing paths, so a
+   forgotten CSS file fails silently in production and loudly nowhere else).
+
+`test/deploy-surface-check.mjs` asserts index.html scripts are in SHELL and on disk; extend
+it with the CSS assertion when the file joins SHELL. Until then, installing the PWA from a
+production-shaped deploy would ship the dark ground without the darkroom skin.

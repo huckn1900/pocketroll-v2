@@ -154,6 +154,16 @@
     const anyBtns = [...document.querySelectorAll('body button')].filter(visible);
     out.minTapPx = anyBtns.length ? Math.round(Math.min(...anyBtns.map(b => Math.min(rect(b).width, rect(b).height)))) : null;
     out.tap44 = !!out.minTapPx && out.minTapPx >= 44;
+    out.tapSmall = anyBtns.filter(b => Math.min(rect(b).width, rect(b).height) < 44).slice(0, 6)
+      .map(b => ((b.id || b.className || b.tagName) + ' ' + Math.round(rect(b).width) + 'x' + Math.round(rect(b).height)));
+    /* v2 acceptance additions: pairwise overlap, duplicate indicators, theme color, contact-sheet state */
+    const pair = (a, b) => { const ra = rect(a), rb = rect(b); return !(ra.right <= rb.left + 1 || rb.right <= ra.left + 1 || ra.bottom <= rb.top + 1 || rb.bottom <= ra.top + 1); };
+    const sb = document.querySelector('.stagebar'), stg = document.querySelector('.vf-stage'), sts = document.querySelector('.status'), drw = document.querySelector('.dockrow');
+    out.overlaps = [];
+    [[sb, stg], [stg, sts], [sts, drw], [sb, sts]].forEach(([a, b]) => { if (a && b && pair(a, b)) out.overlaps.push((a.id || a.className) + '~' + (b.id || b.className)); });
+    out.dupes = { status: document.querySelectorAll('.status').length, counter: document.querySelectorAll('#counterPlate').length, filmLine: document.querySelectorAll('#filmLine').length, flash: document.querySelectorAll('.vf-flash').length };
+    out.theme = (document.querySelector('meta[name="theme-color"]') || { content: null }).content;
+    out.contact = { sheet: (typeof state !== 'undefined' && !!state.sheet), btn: (() => { const b = document.getElementById('sheetBtn'); return !!b && getComputedStyle(b).display !== 'none'; })() };
   } catch (e) {
     out.error = String(e && e.stack ? e.stack.split('\n')[0] : e);
   }
