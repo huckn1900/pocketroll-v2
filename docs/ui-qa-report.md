@@ -16,7 +16,11 @@ machine); everything below was executed in headless Chrome with emulated viewpor
 | 430×932 | `test/out/qa-main-430.png` |
 
 Sheet screens at 390×844: `qa-roll-390.png` (THE ROLL page), `qa-bag-390.png` (CAMERA BAG),
-`qa-gallery-390.png` (archive), `qa-settings-390.png`.
+`qa-gallery-390.png` (archive), `qa-settings-390.png`, plus the ritual states:
+`qa-develop-390.png` (developed roll: "roll developed · archived · load a fresh roll", four-state
+legend, CONTACT SHEET action), `qa-gallery-dev-390.png` (archive record card with developed
+contact prints), `qa-preview-390.png` (film preview with engine-rendered samples),
+`qa-manual-390.png` (user manual, text-only cover).
 Before/after pair for the main screen: `test/out/overhaul-before-main-390.png` (production
 v65.x visuals) vs `qa-main-390.png` (prototype).
 
@@ -37,6 +41,8 @@ non-primary (filmstrip frames, spec rows) which ride the WCAG 2.5.8 Spacing exce
 | `test/controls-check.mjs` | **68 checks · 0 failed** |
 | `test/roll-check.mjs` | 0 failures (run clean) |
 | `test/mobile-check.mjs` | clean at 390×844 |
+| `test/viewfinder-check.mjs` | 18 bodies · drawn == declared marks on every body · `failures: []` |
+| `test/features-check.mjs` | flash brightens centre · date stamp 1118 orange px · contact sheet 1056×522 |
 
 Harness note (cost a misleading 44-FAIL scare, recorded so it never repeats): the check
 suites build URLs as `${base}/index.html`. Passing the base **with a trailing slash** produces
