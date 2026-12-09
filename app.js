@@ -489,13 +489,10 @@ function renderHud(){
   const cam = state.cam;
   const spec = buildViewfinder(cam, $('vfStage'));   // same design id → no rebuild, no layout churn
   paintViewfinder(cam, state, spec);
-  /* the housing carries the app's own diagnostics, not the camera's markings: the ISO of the
-     film in the chamber, and the flash option — a body with no flash cannot offer one */
-  const capable = cam?.hud?.flash === 'on';
-  const fl = $('hudFlash');
-  fl.style.display = capable ? '' : 'none';
-  fl.className = 'vf-flash' + (capable && state.opts.flash ? ' on' : '');
-  fl.textContent = '⚡';
+  /* the housing carries the app's own diagnostic, not the camera's markings: the ISO of the
+     film in the chamber. Flash is deliberately NOT printed on the housing — the finder lamp
+     already answers the camera's flash state, and the option has its control in Settings, so
+     the same fact never appears twice in one visual region. */
   $('hudIso').textContent = state.film ? 'ISO ' + state.film.iso : 'no film';
   /* the exposure-lock mark: the housing states the meter is held, on a body that really has it */
   const ae = $('hudAeLock');
@@ -873,30 +870,59 @@ function renderViewfinder(){
   const gate = state.cam?.gate?.aspect;   // what this body prints, when it prints at all
   const stage = $('vfStage');
   let box = gate ? Math.min(1.6, Math.max(0.7, gate)) : 1.333;
-  if (!gate && matchMedia('(orientation:portrait)').matches){
-    // the window is the compact's own screen: it takes the feed's shape, standing tall when
-    // the phone is held portrait, and grows only into the vertical space the page leaves free
+  if (matchMedia('(orientation:portrait)').matches){
+    // the window is the body's own screen: it takes the body's true shape — the feed's for a
+    // 135 compact, the print's for a gate body — and is CENTRED inside a housing that claims
+    // every pixel of vertical room the page leaves. Leftover space becomes camera face (dark
+    // housing around the glass, the way an LCD sits centred in a wide body), never a dead gap
+    // between the filmstrip and the dock.
     const feed = Math.min(1.333, Math.max(0.5, FEED_OVERRIDE || sw / sh));
+    box = gate ? box : feed;
     /* the page column's width is a layout fact (body is capped at 560 minus its padding);
        reading the stage's own width would be circular once this branch narrows it. */
     const pageW = Math.max(120, Math.min(innerWidth, 560) - 52);
-    const cur = stage.clientHeight || Math.round(pageW / 1.333);
-    /* 70px is the physical floor for the glass: a compact's LCD strip is small, and on the
-       shortest real window (an SE-class phone with browser bars AND the home-indicator inset)
-       the header, the plate and the filmstrip together already spend most of the screen. */
-    const room = Math.max(70, cur + finderSlack());
-    /* THE HOUSING NEVER NARROWS: a compact's body is as wide as the page, so the dark box
-       keeps its natural full width and its edges meet the screen's edges on every phone.
-       Only the glass shrinks when the room cannot spare that shape's height — never by
-       flattening (the shape stays exactly the feed's): at a narrower width, centred inside
-       the housing the way a small LCD sits centred in a wide camera face. */
-    const w = Math.max(80, Math.min(pageW, Math.round(room * feed)));
-    if (Math.abs(stage.offsetWidth - w) > 1 || stage.style.height) {
-      stage.style.width = w >= pageW ? '' : w + 'px';
-      stage.style.height = '';
-      stage.style.marginInline = w >= pageW ? '' : 'auto';
+    const housing = stage.parentElement;
+    const stripEl = document.querySelector('.strip');
+    if (stripEl && stripEl.offsetParent !== null){
+      // Room is measured from stable layout facts — nothing between the housing top and the
+      // viewport bottom resizes together with the housing — so this converges in one frame
+      // instead of oscillating (the old slack-added-to-current-height loop could not tell
+      // "glass too short" from "page has room", which is what left the dead band).
+      const pb = parseFloat(getComputedStyle(document.body).paddingBottom) || 112;
+      const hcs = getComputedStyle(housing);
+      const padV = (parseFloat(hcs.paddingTop) || 0) + (parseFloat(hcs.paddingBottom) || 0);
+      const meta = document.querySelector('.vfmeta');
+      const metaH = meta ? meta.offsetHeight + (parseFloat(getComputedStyle(meta).marginBottom) || 0) : 0;
+      const statusEl = document.querySelector('.status');
+      const dev = $('developMain');
+      const vfTop = housing.getBoundingClientRect().top;
+      const stripMT = parseFloat(getComputedStyle(stripEl).marginTop) || 0;
+      const statusH = statusEl ? statusEl.offsetHeight : 0;
+      const statusMT = statusEl ? parseFloat(getComputedStyle(statusEl).marginTop) || 0 : 0;
+      const devH = (dev && dev.offsetParent !== null) ? dev.offsetHeight + (parseFloat(getComputedStyle(dev).marginTop) || 0) : 0;
+      /* 70px is the physical floor for the glass: on the shortest real window (an SE-class
+         phone with browser bars AND the home-indicator inset) the header, the plate and the
+         filmstrip together already spend most of the screen. */
+      const room = Math.max(70, Math.floor(innerHeight - pb - vfTop - statusH - statusMT
+        - (stripEl.offsetHeight + stripMT) - devH));
+      if (housing.style.height !== room + 'px') housing.style.height = room + 'px';
+      const glassH = room - padV - metaH;
+      // THE HOUSING NEVER NARROWS: the dark box keeps its natural full width and its edges
+      // meet the screen's edges on every phone. Only the glass shrinks when the room cannot
+      // spare that shape's height — never by flattening: at a narrower width, centred inside
+      // the housing the way a small LCD sits centred in a wide camera face.
+      const w = Math.max(80, Math.min(pageW, Math.round(glassH * box)));
+      if (Math.abs(stage.offsetWidth - w) > 1){
+        stage.style.width = w >= pageW ? '' : w + 'px';
+        stage.style.marginInline = w >= pageW ? '' : 'auto';
+      }
+      // when the glass cannot fill the face, the leftover band is the camera's own body:
+      // say so with a film-edge engraving instead of leaving it silent (CSS .vfbox.banded)
+      const bandH = glassH - Math.round(w / box);
+      housing.classList.toggle('banded', bandH > 40);
+    } else if (housing.style.height){
+      housing.style.height = '';
     }
-    box = feed;
   }
   if (Math.abs(vfAspect - box) > 0.005){
     vfAspect = box;
@@ -907,6 +933,7 @@ function renderViewfinder(){
     // the thumb rail is fixed and spends none of that room, so it only ever goes to the LCD
     const housing = stage.parentElement;
     if (housing.style.width) { housing.style.width = ''; housing.style.marginInline = ''; }   // a portrait narrowing must not survive the rotation
+    if (housing.style.height) housing.style.height = '';   // nor may the portrait housing claim
     const cs = getComputedStyle(housing);
     const availW = (housing.clientWidth || 320) - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
     const w = Math.max(120, Math.min(availW, Math.round(landscapeRoom() * box)));

@@ -1,0 +1,297 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   POCKETROLL 35 — MOBILE UI OVERHAUL (isolated prototype, branch ui-overhaul-preview)
+   ui/mobile.css — the mobile design system. Loaded AFTER the inline <style> so it
+   wins; the inline sheet stays as the base layer for structure and this file owns
+   every visual decision on phones. Mobile is the only target: portrait phones
+   first, one-handed reach, safe areas, 44px touch floor.
+
+   DESIGN LANGUAGE — premium analog photography:
+     warm cream paper, deep brown camera bodies, film-orange for everything the
+     thumb asks for, white only for surfaces that must read as clean (inputs,
+     cards). No gradients, no drop shadows beyond a 1px press travel, no icon
+     clutter. Instruments print like instruments: mono, tracked, quiet.
+     Headings and labels print like a camera's own engravings: condensed caps.
+
+   COLOUR SYSTEM (brand palette, functional extensions only where a state needs one):
+     --cream   #FEF4EB  page ground — the paper everything sits on
+     --card    #FFFFFF  clean surfaces: cards, inputs, sheets-over-dark
+     --well    #F4E6D6  pressed / inset / track ground on cream
+     --line    #E4D3BE  hairlines on cream
+     --brown   #642608  the brand brown: headings, active engravings
+     --body    #3A2412  body text on cream (12:1)
+     --sub     #6E5642  secondary text on cream (5.6:1)
+     --housing #2A1206  dark camera bodies: finder housing, plates, strip, sheets-over-cream
+     --housing2 #3D1D0B  raised dark surfaces inside a housing
+     --cream-on-dark #F3E7D6  print on housing
+     --dim-on-dark  #B49B82  secondary print on housing
+     --orange  #FA7608  the film orange: shutter, primaries, selected, active
+     --orange-ink #B45309  orange as small print on cream (4.6:1)
+     --olive   #5F7F46  functional: available / developed / unlocked
+     --amber   #A8671C  functional: locked
+     --fog     #8A7E6E  functional: fogged / disabled
+   State colour rule (unchanged from the product): orange = the thumb's ask and
+   the present state; olive = something is ready and usable; amber = locked;
+   fog grey = unavailable. Nothing else carries meaning.
+
+   TYPE: PC Cond 700 caps = engravings & labels · PC Mono 400 = instrument print
+   and numerals · device sans 400 = prose. Scale tokens below are the only sizes.
+
+   SPACING: 4px base. RADIUS: 14 cards · 10 controls · 999 chips. TOUCH: 44 floor.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --cream:#FEF4EB; --card:#FFFFFF; --well:#F4E6D6; --line:#E4D3BE;
+  --brown:#642608; --body:#3A2412; --sub:#6E5642;
+  --housing:#2A1206; --housing2:#3D1D0B; --on-dark:#F3E7D6; --dim-dark:#B49B82;
+  --orange:#FA7608; --orange-ink:#B45309; --olive:#5F7F46; --amber:#A8671C; --fog:#8A7E6E;
+
+  /* remap the legacy tokens so every existing rule inherits the new system */
+  --dark:var(--housing); --ink:var(--body); --red:var(--orange);
+  --led:#FF6A3D; --latent:#33200F; --dim:var(--dim-dark); --dimmer:#A2907C;
+
+  --fs-micro:11px; --fs-label:12px; --fs-meta:13px; --fs-body:15px;
+  --fs-head:17px; --fs-page:20px; --fs-display:23px;
+  --lh:1.75; --lh-prose:1.5;
+
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px;
+  --dgap:12px; --gap:clamp(8px, 1.5vh, 12px);
+  --r-card:14px; --r-ctl:10px; --r-chip:999px;
+  --hair:1px solid var(--line);
+  --hair-dark:1px solid rgba(243,231,214,.14);
+  --press:transform .12s ease;
+}
+
+/* ── page ground ─────────────────────────────────────────────────────────── */
+html{background:var(--cream)}
+body{
+  background:var(--cream); color:var(--body);
+  padding:calc(12px + env(safe-area-inset-top)) var(--s4) calc(108px + env(safe-area-inset-bottom));
+  font-family:'PC Cond','Roboto Condensed',system-ui,sans-serif;
+}
+body::before{opacity:.035}                       /* paper grain, quieter */
+
+/* ── header: an engraved nameplate, not a navbar ─────────────────────────── */
+.head{align-items:center; padding-bottom:var(--s2)}
+.brand{font-size:var(--fs-head); font-weight:700; letter-spacing:.09em; color:var(--brown)}
+.brand .num{color:var(--orange)}
+.headbtn{
+  border:1px solid var(--brown); color:var(--brown); background:transparent;
+  border-radius:var(--r-chip); padding:9px 14px; font-size:var(--fs-label);
+  font-weight:700; letter-spacing:.12em; transition:var(--press);
+}
+.headbtn:active{background:var(--brown); color:var(--cream); transform:translateY(1px)}
+
+/* ── viewfinder housing: the camera's face ───────────────────────────────── */
+.vfbox{
+  background:var(--housing); border-radius:16px; padding:10px 10px 12px;
+  display:flex; flex-direction:column;              /* the housing claims its room;  */
+  box-shadow:inset 0 1px 0 rgba(243,231,214,.06);   /* the glass centres inside it   */
+  position:relative;
+}
+/* the band the glass does not fill is the camera's face, not empty space: it carries the
+   film-edge engraving the stock itself is printed with (only when the band is real) */
+.vfbox.banded::after{
+  content:'35 MM · POCKETROLL 35'; position:absolute; left:0; right:0; bottom:9px;
+  text-align:center; font-family:'PC Mono',ui-monospace,monospace; font-size:8px;
+  letter-spacing:.24em; color:rgba(243,231,214,.26); pointer-events:none;
+}
+.vfbox>.vf-stage{margin:auto; border-radius:10px}
+.vfmeta{margin:0 2px 8px}
+.vfmeta .filmname{font-size:var(--fs-label); letter-spacing:.11em; color:var(--on-dark)}
+.vf-corner{font-size:10px; color:rgba(243,231,214,.72); left:14px; bottom:8px}
+.vf-aelock{right:14px; top:8px; color:rgba(243,231,214,.85)}
+.shotpeek b{left:14px; bottom:8px}
+
+/* ── instrument plates: two matched dark dials ───────────────────────────── */
+.status{gap:10px}
+.plate{
+  background:var(--housing); border-radius:var(--r-card); padding:10px 12px;
+  box-shadow:inset 0 1px 0 rgba(243,231,214,.05);
+}
+.plate .lbl{font-size:9px; letter-spacing:.2em; color:var(--dim-dark)}
+.plate .model{font-size:var(--fs-meta); color:var(--on-dark); letter-spacing:.06em; margin-top:4px}
+.counter .num{color:var(--on-dark)}
+.counter.done .num{color:var(--dim-dark)}
+.counter .foot{color:var(--dim-dark)}
+.counter .foot span:last-child{color:var(--orange)}
+.filmchip{border-top:var(--hair-dark); padding-top:8px}
+.filmchip .fname{font-size:var(--fs-label); color:var(--on-dark)}
+.filmchip .fiso{font-size:10px; color:var(--dim-dark)}
+
+/* ── filmstrip: the loaded roll ──────────────────────────────────────────── */
+.strip{background:var(--housing); border-radius:var(--r-card); padding:8px 10px}
+.strip::before,.strip::after{background:repeating-linear-gradient(90deg,#160903 0 14px,transparent 14px 22px); opacity:.6}
+.frame{border-radius:4px; background:#1C0D04}
+.frame.latent{background:linear-gradient(160deg,#3A2410,#2A1808)}
+.frame .num{color:var(--orange)}
+.frame .edge{color:#9C8672}
+.frame.sel{outline:1.5px solid var(--orange); outline-offset:-1px}
+.frame.fogged{background:linear-gradient(135deg,#332B24,#241D16)}
+
+/* ── the thumb dock: one row, three asks ─────────────────────────────────── */
+.dock{padding:10px var(--s4) calc(12px + env(safe-area-inset-bottom)); background:var(--cream)}
+.dockrow{gap:12px}
+.shutter{
+  width:84px; height:84px; background:var(--orange);
+  box-shadow:inset 0 2px 6px rgba(255,255,255,.35), inset 0 -4px 8px rgba(120,60,0,.35),
+             0 0 0 4px var(--cream), 0 0 0 5px var(--line);
+}
+.shutter:active{
+  transform:translateY(2px);
+  box-shadow:inset 0 3px 8px rgba(120,60,0,.45), 0 0 0 4px var(--cream), 0 0 0 5px var(--line);
+}
+.shutter svg{stroke:#FFFFFF}
+.sidebtn{
+  background:var(--housing); border:1px solid #4A2A15; color:var(--on-dark);
+  border-radius:var(--r-card); width:56px; height:56px; transition:var(--press);
+}
+.sidebtn:active{transform:translateY(1px); background:var(--housing2)}
+.sidebtn.ready{border-color:var(--orange); animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 3px rgba(250,118,8,.30)}}
+/* one icon language: same stroke, same caps, same join everywhere */
+.sidebtn svg, .dock svg{stroke-linecap:round; stroke-linejoin:round}
+.sidebtn svg{width:22px; height:22px; stroke-width:1.75}
+.sidebtn.deck svg{width:38px; height:19px}
+
+/* primary ritual action */
+.developbtn{
+  background:var(--orange); color:#2A1206; border-radius:var(--r-ctl);
+  font-size:var(--fs-label); letter-spacing:.16em; padding:14px; box-shadow:none;
+  transition:var(--press);
+}
+.developbtn:active{transform:translateY(2px)}
+
+/* ── sheets & modals: paper drawers over a dark room ─────────────────────── */
+.modal{background:rgba(26,10,3,.55); backdrop-filter:blur(3px)}
+.sheet{background:var(--cream); border-radius:20px 20px 0 0; padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.closebtn{
+  border:1px solid var(--line); background:var(--card); color:var(--brown);
+  border-radius:var(--r-chip); width:40px; height:40px; transition:var(--press);
+}
+.closebtn:active{background:var(--well); transform:translateY(1px)}
+.divide{border-color:var(--line)}
+
+/* deck sheet head: tabs ride the track, engravings not buttons */
+.deckhead{background:var(--cream); border-bottom:var(--hair)}
+.deckhint{color:var(--sub); font-size:var(--fs-micro)}
+.tabs{gap:6px}
+.tab{
+  border:none; background:transparent; color:var(--sub);
+  font-size:var(--fs-label); font-weight:700; letter-spacing:.1em;
+  padding:10px 14px; border-radius:var(--r-chip); transition:var(--press);
+}
+.tab.on{background:var(--housing); color:var(--on-dark)}
+.tab:active{transform:translateY(1px)}
+
+/* ── shelf cards: clean paper on cream ───────────────────────────────────── */
+.item{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r-card);
+  padding:12px; transition:border-color .15s ease, transform .12s ease;
+}
+.item:active{transform:scale(.995)}
+/* the selected card inverts to the housing dark — its print inverts with it */
+.item.active{background:var(--housing); border-color:var(--orange); box-shadow:0 0 0 1px var(--orange)}
+.item.active strong, .item.active .t{color:var(--on-dark)}
+.item.active .d, .item.active .d.op{color:var(--dim-dark)}
+.item strong, .item .t{color:var(--body)}
+.item .d{color:var(--sub)}
+.item .d.op{color:var(--sub)}
+.item.locked{opacity:.62}
+.stchip{border-radius:var(--r-chip); font-size:10px; letter-spacing:.09em; padding:4px 8px}
+.stchip.sel{background:var(--orange); color:#2A1206}
+.stchip.avail{background:rgba(95,127,70,.14); color:var(--olive)}
+.stchip.unlock{background:var(--olive); color:#FFFFFF}
+.stchip.lock{background:rgba(168,103,28,.12); color:var(--amber)}
+.stchip.soon{border:1px solid var(--line); color:var(--fog)}
+.specrow{color:var(--sub)}
+.spec{color:var(--sub)}
+.spec.on{color:var(--orange-ink)}
+
+/* ── dark controls inside sheets ─────────────────────────────────────────── */
+.darkbtn{
+  background:var(--housing); color:var(--on-dark); border:none; border-radius:var(--r-ctl);
+  min-height:44px; font-size:var(--fs-label); font-weight:700; letter-spacing:.1em;
+  transition:var(--press);
+}
+.darkbtn:active{transform:translateY(1px); background:var(--housing2)}
+.darkbtn[disabled]{background:var(--well); color:var(--fog); opacity:1}
+.darkbtn.ghost{background:transparent; border:1px solid var(--line); color:var(--brown)}
+.darkbtn.ready{background:var(--orange); color:#2A1206}
+.optsw{
+  border:1px solid var(--line); background:var(--card); border-radius:var(--r-ctl);
+  min-height:44px; font-size:var(--fs-label); letter-spacing:.08em; color:var(--body);
+}
+.optsw.on{border-color:var(--orange); background:rgba(250,118,8,.08)}
+.optsw.disabled{color:var(--fog); background:var(--well)}
+.sw{background:var(--well); border-radius:var(--r-chip)}
+.sw::after{background:var(--sub); border-radius:50%}
+.optsw.on .sw{background:var(--orange)}
+.optsw.on .sw::after{background:#FFFFFF; transform:translateX(14px)}
+
+/* roll page controls — the deck sheet is cream paper: print in cream-safe inks */
+.rollcount{color:var(--sub)}
+.rollcount b{color:var(--orange)}
+.rollcount.done b{color:var(--fog)}
+.devnote{color:var(--sub)}
+.rollnotes, .jrow, .coderow input, .rollmeta{
+  background:var(--housing); border-radius:var(--r-ctl); border:1px solid #4A2A15;
+  color:var(--on-dark); font-size:var(--fs-meta);
+}
+.coderow input::placeholder{color:var(--dim-dark)}
+.swapgate{background:var(--well); border-radius:var(--r-ctl); color:var(--sub)}
+
+/* archive */
+.roll-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r-card)}
+.roll-card .meta, .rollmeta b{color:var(--body)}
+.delbtn{border-radius:var(--r-ctl); border:1px solid var(--line); background:var(--card); color:var(--sub); min-height:36px}
+.delbtn.armed{background:var(--housing); color:var(--on-dark); border-color:var(--housing)}
+.favbtn.on{color:var(--orange)}
+.fmeta{color:var(--sub)}
+
+/* legend: four states, two cues each (value + hue), on paper */
+.legend{gap:8px}
+.legend .cell{border-radius:8px}
+
+/* pro / license block */
+.prohint{color:var(--sub); font-size:var(--fs-micro)}
+.getpro{
+  background:var(--orange); color:#2A1206; border-radius:var(--r-ctl); border:none;
+  min-height:48px; font-size:var(--fs-label); font-weight:700; letter-spacing:.14em;
+}
+.getpro:active{transform:translateY(2px)}
+
+/* journal + manual print */
+.journalcard{background:var(--card); border:1px solid var(--line); border-radius:var(--r-card)}
+.mkdef .k{color:var(--brown)}
+.mkdef .v{color:var(--body)}
+.manualcover{background:var(--housing); border-radius:var(--r-card)}
+.edition{color:var(--dim-dark)}
+
+/* toast: a printed slip, not a bubble */
+.toast{background:var(--housing); color:var(--on-dark); border-radius:var(--r-chip); font-size:var(--fs-micro)}
+
+/* boot leader */
+.leader{background:var(--housing); border-radius:var(--r-card)}
+.leader .mark{color:var(--on-dark)}
+.leader .mark .num{color:var(--orange)}
+.edgeprint{color:var(--dim-dark)}
+
+/* film preview samples sit on paper, captioned in mono */
+.pvcap{color:var(--sub)}
+.pvstory{color:var(--body); font-family:var(--prose),sans-serif}
+.pvbar{background:var(--well); border-radius:var(--r-ctl)}
+.pvbar .fill{background:var(--orange)}
+
+/* ── touch floor & focus: nothing under 44 that the thumb needs ──────────── */
+button, [role="button"], input, textarea{touch-action:manipulation}
+button:focus-visible, input:focus-visible, textarea:focus-visible{
+  outline:2px solid var(--orange); outline-offset:2px;
+}
+.tabs .tab{min-height:44px; display:inline-flex; align-items:center}
+.headbtn{min-height:40px; display:inline-flex; align-items:center}
+
+/* narrow phones: keep the dock honest, nothing wraps */
+@media (max-width:360px){
+  body{padding-left:var(--s3); padding-right:var(--s3)}
+  .brand{font-size:var(--fs-meta)}
+}

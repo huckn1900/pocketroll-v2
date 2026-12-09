@@ -285,11 +285,9 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;m
              linear-gradient(170deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 34%)}
 /* the bezel carries the app's own diagnostics (the film's ISO, the flash option), printed on
    the housing rather than in the field, so they are not mistaken for the camera's markings */
-.vf-corner{position:absolute;left:8px;bottom:6px;font-family:'PC Mono',ui-monospace,monospace;font-size:9px;letter-spacing:.1em;color:rgba(233,223,205,.75);pointer-events:none}
-.vf-flash{position:absolute;right:8px;bottom:6px;font-size:12px;color:rgba(233,223,205,.35);pointer-events:none}
-.vf-flash.on{color:#ffd9c2;text-shadow:0 0 6px rgba(255,217,194,.6)}
-.vf-corner{left:22px}
-.vf-flash{right:22px}
+.vf-corner{position:absolute;left:22px;bottom:6px;font-family:'PC Mono',ui-monospace,monospace;font-size:9px;letter-spacing:.1em;color:rgba(233,223,205,.75);pointer-events:none}
+/* the flash indication lives in exactly one place: the finder's own lamp (camera state).
+   The housing no longer prints a second ⚡ for the option — see renderHud. */
 /* the AE-lock mark: the housing's own statement that the meter is held, printed like the other
    diagnostics (not in the field), only on a body whose profile declares an exposure lock */
 .vf-aelock{position:absolute;right:22px;top:6px;font-family:'PC Mono',ui-monospace,monospace;font-size:9px;letter-spacing:.1em;color:rgba(233,223,205,.85);pointer-events:none;display:none}
@@ -302,7 +300,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;m
    is already taken has no focus aid, no meter, no readout — only its number. Vanish at once,
    not faded: a fading ISO caption ghosts over the frame's own number in the same corner. */
 .vf-stage.peeking .vf-overlay,.vf-stage.peeking .vf-corner,
-.vf-stage.peeking .vf-flash,.vf-stage.peeking .vf-aelock{opacity:0}
+.vf-stage.peeking .vf-aelock{opacity:0}
 /* the held frame's number: it arrives with the frame and vanishes the moment the live
    finder returns — the image may fade out, the text must not linger as a ghost over the
    ISO caption that comes back in the same corner */
@@ -1104,6 +1102,9 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;m
 /* landscape is untouched by this scale: a rotated phone keeps the narrow plate it already
    had, and its arithmetic row keeps the 7px gauge print above — the row must not wrap there. */
 </style>
+<!-- mobile overhaul layer (branch ui-overhaul-preview): the mobile design system lives
+     here so the inline sheet above stays the structural base and stays reviewable. -->
+<link rel="stylesheet" href="ui/mobile.css">
 </head>
 <body>
 
@@ -1135,9 +1136,10 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;m
     <div class="vf-overlay" id="vfOverlay"></div>
     <!-- the just-exposed frame, held for a beat before the live finder comes back -->
     <div class="shotpeek" id="shotPeek"><b id="shotPeekCap"></b></div>
-    <!-- the housing, not the field: the app's own diagnostics (film ISO, flash option) -->
+    <!-- the housing, not the field: the app's own diagnostic (film ISO). The flash state is
+         NOT printed here a second time — the finder's own lamp is the flash indicator, and the
+         option itself lives on its control in Settings (one indicator per function). -->
     <div class="vf-corner" id="hudIso">ISO 200</div>
-    <div class="vf-flash" id="hudFlash">⚡</div>
     <!-- the exposure lock the body in hand really has: the housing states the meter is held -->
     <div class="vf-aelock" id="hudAeLock">AE-L</div>
   </div>
