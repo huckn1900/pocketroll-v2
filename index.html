@@ -1142,26 +1142,23 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.05;m
     <!-- the housing, not the field: the app's own diagnostic (film ISO). The flash state is
          NOT printed here a second time — the finder's own lamp is the flash indicator, and the
          option itself lives on its control in Settings (one indicator per function). -->
-    <div class="vf-corner" id="hudIso">ISO 200</div>
     <!-- the exposure lock the body in hand really has: the housing states the meter is held -->
     <div class="vf-aelock" id="hudAeLock">AE-L</div>
   </div>
+  <!-- the face plate: what a real body engraves on its front below the finder window -->
+  <div class="faceplate" aria-hidden="true">35 MM · POCKETROLL 35</div>
   <!-- v2: the instrument row lives on the face, in the chin under the glass — the
        camera front carries its own readouts the way a real body prints them. -->
   <div class="status">
     <div class="plate counter" id="counterPlate">
-      <div class="lbl">FRAMES LEFT</div>
       <div class="num" id="counter">36</div>
-      <div class="foot"><span id="expTotal">OF 36 EXP</span><span id="shotDone">SHOT 00</span></div>
+      <div class="lbl">FRAMES REMAINING</div>
+      <div class="foot"><span id="expTotal">OF 36 EXPOSURES</span><span id="shotDone">FRAME 00</span></div>
     </div>
-    <div class="plate">
-      <div class="lbl">CAMERA</div>
-      <div class="model" id="camModel">TRIP 35</div>
-      <div class="filmchip">
-        <span id="filmMark"></span>
-        <span class="fname" id="filmLine">GOLD 200</span>
-        <span class="fiso" id="filmIso">ISO 200</span>
-      </div>
+    <div class="plate instr">
+      <div class="irow"><span class="lbl">CAMERA</span><span class="val" id="camModel">TRIP 35</span></div>
+      <div class="irow"><span class="lbl">FILM</span><span class="val"><span id="filmMark"></span><span id="filmLine">GOLD 200</span></span></div>
+      <div class="irow"><span class="lbl">ISO</span><span class="val mono" id="filmIso">200</span></div>
     </div>
   </div>
 </div>

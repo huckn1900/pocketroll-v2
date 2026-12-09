@@ -21,8 +21,8 @@ function applyFilm(f){
   engine.setCombo(state.cam, f);
   $('vfFilm').textContent = f.name.toUpperCase();
   // the nameplate prints the same noun in the same face; ISO is a number, so it stays mono
-  $('filmLine').textContent = f.name.toUpperCase();
-  $('filmIso').textContent = 'ISO ' + f.iso;
+  $('filmLine').textContent = ((f.brand ? f.brand + ' ' : '') + f.name).toUpperCase();
+  $('filmIso').textContent = String(f.iso);
   $('filmMark').innerHTML = canMark(f);
   renderHud();
 }

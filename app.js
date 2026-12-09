@@ -489,11 +489,8 @@ function renderHud(){
   const cam = state.cam;
   const spec = buildViewfinder(cam, $('vfStage'));   // same design id → no rebuild, no layout churn
   paintViewfinder(cam, state, spec);
-  /* the housing carries the app's own diagnostic, not the camera's markings: the ISO of the
-     film in the chamber. Flash is deliberately NOT printed on the housing — the finder lamp
-     already answers the camera's flash state, and the option has its control in Settings, so
-     the same fact never appears twice in one visual region. */
-  $('hudIso').textContent = state.film ? 'ISO ' + state.film.iso : 'no film';
+  /* ISO lives once: in the instrument panel below the glass. The glass carries only the
+     body's own optical readouts; flash and focus answer through their lamps, never twice. */
   /* the exposure-lock mark: the housing states the meter is held, on a body that really has it */
   const ae = $('hudAeLock');
   if (ae) ae.style.display = (state.aeLock && cam?.ae_lock) ? 'block' : 'none';
@@ -696,8 +693,8 @@ function renderCounter(){
   // no roll in the camera reads as a blank counter, the way a real camera does
   const threaded = !!state.rollId;
   $('counter').textContent = threaded ? String(state.shotsLeft).padStart(2, '0') : '—';
-  $('expTotal').textContent = threaded ? `OF ${rollCapacity()} EXP` : 'NO ROLL';
-  $('shotDone').textContent = threaded ? `SHOT ${String(state.frames.length).padStart(2, '0')}` : '';
+  $('expTotal').textContent = threaded ? `OF ${rollCapacity()} EXPOSURES` : 'NO ROLL';
+  $('shotDone').textContent = threaded ? `FRAME ${String(state.frames.length).padStart(2, '0')}` : '';
   // a finished roll is a state, not a broken number: the LED goes dark instead of shouting
   $('counterPlate').classList.toggle('done', threaded && state.shotsLeft === 0);
 }
@@ -915,7 +912,9 @@ function renderViewfinder(){
          cap widen the glass into a flat window on short screens). */
       const barEl = document.querySelector('.stagebar');
       const barH = (barEl && housing.contains(barEl)) ? barEl.offsetHeight : 0;
-      const chinH = statusIn ? statusH + statusMT : 0;
+      const fpEl = document.querySelector('.faceplate');
+      const fpH = (fpEl && housing.contains(fpEl)) ? fpEl.offsetHeight : 0;
+      const chinH = (statusIn ? statusH + statusMT : 0) + fpH;
       const glassH = Math.max(60, housing.offsetHeight - padV - barH - chinH - metaH);
       // THE HOUSING NEVER NARROWS: the dark box keeps its natural full width and its edges
       // meet the screen's edges on every phone. Only the glass shrinks when the room cannot

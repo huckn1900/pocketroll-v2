@@ -106,7 +106,7 @@ body::before{opacity:.035}                       /* paper grain, quieter */
   text-align:center; font-family:'PC Mono',ui-monospace,monospace; font-size:8px;
   letter-spacing:.24em; color:rgba(243,231,214,.26); pointer-events:none;
 }
-.vfbox>.vf-stage{margin:auto; border-radius:10px}
+.vfbox>.vf-stage{margin:0 auto auto; border-radius:10px}
 .vfmeta{margin:0 2px 8px}
 .vfmeta .filmname{font-size:var(--fs-label); letter-spacing:.11em; color:var(--on-dark)}
 .vf-corner{font-size:10px; color:rgba(243,231,214,.72); left:14px; bottom:8px}
@@ -356,7 +356,7 @@ body{background:var(--room); color:var(--ink-cream)}
 .vfbox::before{content:none}
 .stagebar{position:relative; z-index:6;
   display:flex; align-items:center; justify-content:space-between;
-  padding:6px 6px 10px}
+  padding:10px 8px 16px}
 .stagebar .brand{font:700 var(--fs-label)/1 'PC Cond',sans-serif; letter-spacing:.18em;
   color:var(--ink-cream); opacity:.9}
 .stagebar .brand .num{color:var(--orange)}
@@ -367,53 +367,64 @@ body{background:var(--room); color:var(--ink-cream)}
 /* one fact, one place: the film identity lives in the instrument row below the
    glass, not a second time on the glass */
 .vfmeta{display:none}
-.vf-stage{border-radius:2px;
-  box-shadow:0 0 0 1px rgba(243,231,214,.10), 0 0 0 9px var(--well2),
-             0 0 0 10px rgba(243,231,214,.07), 0 22px 48px rgba(0,0,0,.55)}
+.vf-stage{border-radius:2px; margin-bottom:12px;
+  box-shadow:0 0 0 1px rgba(243,231,214,.10), 0 14px 30px rgba(0,0,0,.45)}
 
 /* ── instrument row: on the face, in the chin under the glass ──────────────── */
 .status{display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
-  padding:14px 16px 26px; background:transparent; border:0;
+  padding:16px 16px 24px; background:transparent; border:0;
   border-top:1px solid var(--hair2); margin:0}
 .status .plate{background:transparent; border:0; padding:0; color:inherit; box-shadow:none}
-.status .plate .lbl{font:700 10px/1 'PC Cond',sans-serif; letter-spacing:.2em; color:var(--ink-dim)}
-.plate.counter{display:flex; align-items:baseline; gap:10px}
-.plate.counter .num{font:700 30px/1 'PC Mono',monospace; color:var(--orange); letter-spacing:.02em}
-.plate.counter .foot{display:flex; gap:10px; font:400 10px/1 'PC Mono',monospace;
-  letter-spacing:.14em; color:var(--ink-dim)}
-.status .plate:last-child{text-align:right}
-.status .plate .model{font:700 15px/1.15 'PC Cond',sans-serif; letter-spacing:.1em; color:var(--ink-cream)}
-.filmchip{display:flex; gap:8px; align-items:baseline; justify-content:flex-end;
-  font:400 11px/1 'PC Mono',monospace; letter-spacing:.1em; color:var(--ink-dim); margin-top:4px}
+.plate.counter{display:flex; flex-direction:column; align-items:flex-start; gap:5px}
+.plate.counter .num{font:700 34px/1 'PC Mono',monospace; color:var(--orange); letter-spacing:.02em}
+.plate.counter .lbl{font:700 10px/1 'PC Cond',sans-serif; letter-spacing:.2em; color:var(--ink-dim);
+  white-space:nowrap}
+.plate.counter .foot{display:flex; flex-direction:column; align-items:flex-start; gap:3px;
+  font:400 10px/1 'PC Mono',monospace; letter-spacing:.14em; color:var(--ink-dim)}
+.plate.counter .foot span{white-space:nowrap}
+.instr{display:flex; flex-direction:column; gap:8px; align-items:flex-end}
+.irow{display:flex; align-items:baseline; justify-content:flex-end; gap:12px}
+.irow .lbl{font:700 10px/1 'PC Cond',sans-serif; letter-spacing:.2em; color:var(--ink-dim)}
+.irow .val{font:700 15px/1.1 'PC Cond',sans-serif; letter-spacing:.06em; color:var(--ink-cream);
+  text-align:right; white-space:nowrap}
+.irow .val.mono{font:700 14px/1 'PC Mono',monospace; letter-spacing:.08em}
+.irow .val svg{height:13px; width:auto; opacity:.8; vertical-align:-2px; margin-right:6px}
 
 /* ── the film edge: a dark well with the sprocket rhythm, not a cream card ─── */
-.strip{background:var(--well2); border-radius:2px; border:0;
+.strip{position:relative; background:var(--well2); border-radius:2px; border:0;
   border-top:1px solid var(--hair2); border-bottom:1px solid var(--hair2);
   margin:0; padding:8px 0}
+.strip::before,.strip::after{content:''; position:absolute; left:6px; right:6px; height:4px;
+  background-image:radial-gradient(circle at 5px 2px, rgba(243,231,214,.13) 1.4px, transparent 1.9px);
+  background-size:13px 4px; background-repeat:repeat-x; pointer-events:none}
+.strip::before{top:2px}
+.strip::after{bottom:2px}
 
-/* the body's edge print sits at the foot of the face slab, like a plate on the body */
-.vfbox.banded::after{bottom:9px;
-  font:400 9px/1 'PC Mono',monospace; letter-spacing:.24em; color:var(--ink-dim); opacity:.75}
+/* the body's edge print sits on the face plate between glass and instruments,
+   the way a real body engraves its front — auto margins centre it in the band
+   and the claim math never measures an auto margin */
+.faceplate{margin:auto; text-align:center; font:400 9px/1 'PC Mono',monospace;
+  letter-spacing:.24em; color:var(--ink-dim); opacity:.75}
+.vfbox.banded::after{content:none}
 
 /* ── the control island: one floating slab, three controls, real depth ─────── */
-.dock{padding:0 14px calc(14px + env(safe-area-inset-bottom)); background:transparent; border:0}
-.dockrow{gap:14px; padding:8px 14px; border-radius:32px;
+.dock{padding:0 18px calc(14px + env(safe-area-inset-bottom)); background:transparent; border:0}
+.dockrow{gap:18px; padding:8px 16px; border-radius:32px;
   background:rgba(30,22,15,.86);
   -webkit-backdrop-filter:blur(18px) saturate(1.15); backdrop-filter:blur(18px) saturate(1.15);
   border:1px solid var(--hair2);
-  box-shadow:inset 0 1px 0 rgba(243,231,214,.08), 0 14px 34px rgba(0,0,0,.55)}
+  box-shadow:inset 0 1px 0 rgba(243,231,214,.08), 0 10px 24px rgba(0,0,0,.45)}
 .sidebtn{width:48px; height:48px; border-radius:50%;
   border:1px solid var(--hair2); background:rgba(243,231,214,.05); color:var(--ink-cream)}
 .sidebtn:active{background:rgba(243,231,214,.12); transform:translateY(1px)}
 .sidebtn svg{width:22px; height:22px}
 .sidebtn.deck svg{width:36px; height:17px}
-.shutter{width:64px; height:64px; border:0; border-radius:50%;
+.shutter{width:56px; height:56px; border:0; border-radius:50%;
   background:var(--orange); color:var(--ink-cream);
-  box-shadow:0 0 0 1px rgba(243,231,214,.28), 0 0 0 8px rgba(243,231,214,.06),
-             0 10px 26px rgba(0,0,0,.5)}
-.shutter:active{transform:translateY(1px); box-shadow:0 0 0 1px rgba(243,231,214,.28),
-  0 0 0 8px rgba(243,231,214,.10), 0 6px 16px rgba(0,0,0,.5)}
-.shutter svg{width:30px; height:30px}
+  box-shadow:0 0 0 1px rgba(243,231,214,.24), 0 8px 18px rgba(0,0,0,.45)}
+.shutter:active{transform:translateY(1px); box-shadow:0 0 0 1px rgba(243,231,214,.24),
+  0 5px 12px rgba(0,0,0,.45)}
+.shutter svg{width:26px; height:26px}
 .developbtn{background:var(--room2); color:var(--ink-cream); border:1px solid var(--hair2);
   border-radius:var(--r-ctl); font:700 var(--fs-label)/1 'PC Cond',sans-serif; letter-spacing:.14em}
 
