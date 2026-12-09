@@ -301,7 +301,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
    (visibility:hidden removes an element from it); nothing changes visually —
    the overlay already covers all of it. The named offender in 2.4.11 is the
    sticky footer over focused content; the fixed dock is exactly that. */
-body:has(.modal.open) > *:not(.modal){visibility:hidden}
+/* focus clearance: behind an open sheet nothing but the sheet takes focus or
+   paint — except the develop mask, which IS the ritual overlay (z 50, opaque)
+   and must stay visible over whatever sheet opened it */
+body:has(.modal.open) > *:not(.modal):not(.devmask){visibility:hidden}
 
 /* ── reduced motion (WCAG 2.3.3, audit O3): the deck pulse and every transition
    stop; state changes still happen, they simply arrive without movement ────── */
@@ -402,3 +405,80 @@ body{background:var(--room); color:var(--ink-cream)}
 .shutter svg{width:30px; height:30px}
 .developbtn{background:var(--room2); color:var(--ink-cream); border:1px solid var(--hair2);
   border-radius:var(--r-ctl); font:700 var(--fs-label)/1 'PC Cond',sans-serif; letter-spacing:.14em}
+
+/* ═══ V2 SHEETS — the darkroom's paper drawer ═══════════════════════════════
+   Sheets leave the room like a print coming out of the fixer: dark surfaces,
+   cream print, one inverted cream card for the selected thing, orange only for
+   the shutter's family of meanings. Paper (the contact sheet) stays paper. */
+.modal{background:rgba(6,4,2,.72)}
+.sheet{background:#191108; color:var(--ink-cream)}
+.sheet h2{color:var(--ink-cream)}
+.sheet .note{color:var(--ink-dim)}
+.closebtn{float:right; width:44px; height:44px; display:inline-flex; align-items:center;
+  justify-content:center; border:1px solid var(--hair2); border-radius:50%; color:var(--ink-dim)}
+.closebtn:active{background:rgba(243,231,214,.10); color:var(--ink-cream)}
+/* the cutout token and the card well are one colour: labels cut out of a can
+   match the card they sit on, on every sheet */
+:root{--dark:#1E160F}
+.darkbtn{background:var(--ink-cream); color:#241A11; border:0; border-radius:12px}
+.darkbtn:active{transform:translateY(1px)}
+.darkbtn.ready{background:var(--orange); color:#1A120C; border:0}
+.darkbtn.small{background:transparent; color:var(--ink-cream); border:1px solid var(--hair2)}
+.darkbtn.locked{background:rgba(243,231,214,.05); color:#C9A45A; border:1px solid rgba(201,164,90,.35)}
+.darkbtn.ghost{background:transparent; color:var(--ink-dim); border:1px solid var(--hair2)}
+.item{background:var(--dark); border:1px solid var(--hair2); border-radius:12px; color:var(--ink-cream)}
+.item .t{color:var(--ink-cream)}
+.item .d{color:var(--ink-dim)}
+.item .d.op{color:#8A7A64}
+.item.locked{opacity:1}
+/* selection inverts the card to paper — the strongest single signal on the sheet */
+.item.active{background:var(--ink-cream); border-color:var(--ink-cream); border-left-width:1px}
+.item.active .t{color:#241A11}
+.item.active .d{color:#6E5642}
+.item.active .d.op{color:#8A7A64}
+.roll-card{background:var(--dark); border:1px solid var(--hair2); border-radius:12px}
+.roll-card .sub,.roll-card .rollmeta{color:var(--ink-dim)}
+.roll-card.incamera{border-left:3px solid var(--orange)}
+.tab{background:transparent; border:1px solid var(--hair2); color:var(--ink-dim)}
+.tab.on{background:var(--ink-cream); color:#241A11; border-color:var(--ink-cream)}
+.jrow span{color:var(--ink-dim)}
+.jrow input,.jrow textarea{background:#0F0B07; border:1px solid var(--hair2); color:var(--ink-cream)}
+.jrow input::placeholder,.jrow textarea::placeholder{color:#6E5C48}
+.jrow input:focus,.jrow textarea:focus{border-color:var(--orange); outline:none}
+.legend i{border:1px solid var(--hair2)}
+.legend div{color:var(--ink-dim)}
+.toast{background:#241A11; color:var(--ink-cream); border:1px solid var(--hair2)}
+/* the deck head and the journal are room surfaces now, not paper on a dark sheet */
+.deckhead{background:#191108; border-bottom:1px solid var(--hair2)}
+.journalcard{background:var(--dark); border:1px solid var(--hair2)}
+.journalcard .jhead{color:var(--ink-cream)}
+.journalcard .jhint{color:var(--ink-dim)}
+.divide{border-top-color:var(--hair2)}
+/* v1 left cream-era surfaces inside the sheets: white close chips, brown wells,
+   cream-era chip inks. Every one of them becomes room material. */
+.closebtn{background:transparent}
+.jrow{background:transparent; border:0}
+.rollnotes,.coderow input,.rollmeta{background:var(--dark); border:1px solid var(--hair2); color:var(--ink-cream)}
+.stchip.sel{background:var(--orange); color:#2A1206}
+.stchip.avail{background:rgba(147,184,124,.16); color:#93B87C}
+.stchip.unlock{background:#93B87C; color:#14200F}
+.stchip.lock{background:rgba(201,164,90,.14); color:#C9A45A}
+.stchip.soon{border:1px solid var(--hair2); color:var(--ink-dim)}
+.item.active{box-shadow:none}
+.optsw{background:var(--dark); border:1px solid var(--hair2); color:var(--ink-cream)}
+.optsw.on{border-color:var(--orange); background:rgba(250,118,8,.10)}
+.optsw.disabled{color:var(--ink-dim); background:var(--dark)}
+.sw{background:rgba(243,231,214,.10)}
+.sw::after{background:var(--ink-dim)}
+.optsw.on .sw{background:var(--orange)}
+.optsw.on .sw::after{background:#1A120C}
+.rollcount,.devnote{color:var(--ink-dim)}
+.rollcount.done b{color:var(--ink-dim)}
+.specrow,.spec{color:var(--ink-dim)}
+.spec.on{color:var(--orange)}
+.legend i{border:1px solid rgba(243,231,214,.25)}
+.deckpage{scrollbar-width:thin; scrollbar-color:rgba(243,231,214,.18) transparent}
+.deckpage::-webkit-scrollbar{width:4px}
+.deckpage::-webkit-scrollbar-thumb{background:rgba(243,231,214,.18); border-radius:2px}
+.deckpage::-webkit-scrollbar-track{background:transparent}
+.brandcap{color:var(--ink-dim); border-top-color:var(--hair2)}
