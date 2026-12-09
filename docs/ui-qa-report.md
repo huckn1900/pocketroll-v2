@@ -101,3 +101,28 @@ suites build URLs as `${base}/index.html`. Passing the base **with a trailing sl
   bilingual README). Verified by extracting to a clean folder, serving it and probing: app
   boots, `--cream` token applied, `.vf-flash` count 0, shutter 84px. Not a deployment â€” it
   runs only on the receiver's own machine.
+## v2 regression and evidence (phase 2.1)
+
+Suites on http://127.0.0.1:8123 (no trailing slash): controls-check 68/0;
+roll-check ALL GREEN; mobile-check shot clean; viewfinder-check 18 bodies,
+failures []; features-check PASS with ?autoshot=1&date=1&cam=af35m (flash,
+date stamp, contact sheet 1056x522).
+
+Evidence: test/out/ and zip evidence/ hold 390x844 pairs from the production
+worktree (git worktree, master @ 088f01c, served on :8124) versus this branch:
+01 main, 02 viewfinder (?hud=full), 03 film selector, 04 darkroom ritual
+(pixel-identical by design ¡ª shared instrument) + 04b developed state,
+05 archive; plus 06-09 new interface screens (deck, camera bag, settings,
+film shelf) and the contact sheet.
+
+v2 bug found and fixed by evidence: the focus-clearance rule
+(body:has(.modal.open) > *:not(.modal)) hid #devMask (the develop ritual,
+z 50) whenever a sheet was open ¡ª now :not(.devmask).
+
+Shareable build: scratch/pocketroll35-ui-preview-v2.zip ¡ª prototype + evidence/
+(16 screenshots) + server.mjs; launch from inside the folder:
+node server.mjs 8123 .  (verified: extracted copy boots, --room token live).
+
+Production safety (v2 pass): branch-only commits (435325d, b9cf5ea); master,
+sw.js, deploy config, licensing, Payhip, brand assets untouched; worktree was
+read-only evidence (removed before delivery); nothing merged or deployed.

@@ -163,3 +163,26 @@ NOMO-style tactile sound lives in the engine/sound layer where it already exists
 
 `ui/mobile.css :root` is the implementation of §1–§4. Any value not present as a token there is a
 bug; any token added there must get a line in this document. Legacy remap block included per §2.4.
+## v2 �� the darkroom language (phase 2.1)
+
+Ground and materials (page):
+- room        #161009  page ground, warm darkroom black
+- face        #241A11 -> #1A120B  face slab gradient, 1px hairline top
+- well2       #0D0906  film-edge well, insets
+- hair2       rgba(243,231,214,.12)  hairline on dark
+Ink on dark: cream #F3E7D6 primary / #A29079 secondary.
+Accent unchanged: orange #FA7608 = shutter / selected / remaining / ready.
+Paper (#FEF4EB family) = ritual only: inverted selection card, contact sheet, primary button.
+
+Components:
+- face slab: claims vertical room via finderSlack; glass centred; bezel ring
+  (1px hair + 9px well2 + 1px hair); instruments in the chin on the face;
+  edge print at the foot.
+- control island: one translucent slab, blur 18px, hairline, soft drop;
+  shutter 64px orange disc with cream iris glyph; side controls 48px ghost circles.
+- selection: .item.active inverts to paper, dark print, no ring, no shadow.
+- sheet: #191108 ground; active tab = cream pill; secondary = ghost hairline;
+  primary = cream solid; ready = orange solid; state chips on room-safe inks.
+- devmask exempt from the modal focus-clearance visibility rule (z 50 ritual).
+
+Touch floors, reduced motion, focus clearance: unchanged from v1 (44px, 2.3.3, 2.4.11).
