@@ -72,3 +72,16 @@ suites build URLs as `${base}/index.html`. Passing the base **with a trailing sl
 - `prefers-reduced-motion` visual state (CSS-only guarantee; the probe harness cannot flip the
   OS media preference through the current CDP wrapper).
 - Haptics (none exist in this PWA; motion/sound carry the feedback).
+
+## 7. Local run & production safety
+
+- Run the prototype: `node scratch/static-serve.mjs 8123 .` then open
+  `http://127.0.0.1:8123/` (any free port; the app is a static PWA, no build step).
+  Branch: `ui-overhaul-preview`.
+- Test hooks: `?page=roll|bag|gallery|settings|manual`, `?cam=&film=&autoshot=1&shots=N&dev=1`,
+  `?preview=<film id>`, `?feed=<aspect>`, `?hud=full`.
+- **Production-safety confirmation:** this pass touched only the isolated branch (commits
+  31d386f and 94b8fbc). `master` (v65.1 / v65.1.1), deployment config, `sw.js` SHELL/CACHE,
+  License Worker, Payhip settings, storage schemas and `assets/brand/` are untouched; nothing
+  was merged or deployed; BUILD == CACHE still holds (neither side changed). No production
+  integration happens without owner approval.
