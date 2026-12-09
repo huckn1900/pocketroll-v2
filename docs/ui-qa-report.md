@@ -91,3 +91,13 @@ suites build URLs as `${base}/index.html`. Passing the base **with a trailing sl
   License Worker, Payhip settings, storage schemas and `assets/brand/` are untouched; nothing
   was merged or deployed; BUILD == CACHE still holds (neither side changed). No production
   integration happens without owner approval.
+- **Integration open item O9:** `ui/mobile.css` is linked from `index.html` but is **not** in
+  `sw.js`'s SHELL list, and the CF upload manifest is derived from SHELL. At production
+  integration it must be added to SHELL with a BUILD/CACHE bump together, or the deploy will
+  silently omit the stylesheet (the 2026-12-02 bug class). The preview branch and the
+  shareable zip build are unaffected — both serve the file directly.
+- **Shareable test build:** `scratch/pocketroll35-ui-preview.zip` (gitignored) is a
+  self-contained copy of the runtime set (SHELL + `ui/mobile.css` + `server.mjs` + launcher +
+  bilingual README). Verified by extracting to a clean folder, serving it and probing: app
+  boots, `--cream` token applied, `.vf-flash` count 0, shutter 84px. Not a deployment — it
+  runs only on the receiver's own machine.
