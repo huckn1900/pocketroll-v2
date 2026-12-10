@@ -559,8 +559,40 @@ body{background:var(--room); color:var(--ink-cream)}
   .stagebar{padding:4px 6px 6px}
   .vfbox .status{padding:8px 12px 12px}
 }
+/* landscape: the rail layout owns the composition. The v2 face slab would trap the
+   instrument chin inside the finder column, so the slab dissolves (display:contents)
+   and the finder, the instruments and the strip become grid items of the rotated
+   page again — the rail receives them exactly as it was designed to. */
 @media (orientation:landscape){
-  .vfbox{padding:6px 6px 0}
-  .stagebar{padding:2px 6px 4px}
-  .vfbox .status{padding:6px 12px 8px}
+  /* this file loads after the page's own <style>, so the body padding shorthand here
+     would otherwise cancel the rail reservation the rotated layout needs */
+  body{padding-right:calc(var(--rail) + 8px + env(safe-area-inset-left) + env(safe-area-inset-right));
+    padding-left:calc(14px + env(safe-area-inset-left));
+    padding-top:calc(8px + env(safe-area-inset-top));
+    padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .vfbox{display:contents; border:0; background:none; padding:0}
+  .stagebar{grid-column:1; grid-row:1; padding:2px 2px 8px}
+  .vfbox>.vf-stage{grid-column:1; grid-row:2; margin:0 auto}
+  .faceplate{display:none}
+  .vfbox .status{grid-column:2; grid-row:2; margin:0; align-self:start; border-top:0;
+    padding:0 0 10px; flex-direction:column; align-items:flex-start; gap:10px}
+  .instr{align-items:flex-start}
+  .irow{justify-content:flex-start}
+}
+/* 320-class widths: the instrument values wrap instead of pushing the page sideways */
+@media (max-width:359px){
+  .irow .val{white-space:normal}
+  .plate.counter .foot span{white-space:normal}
+  .instr{gap:6px}
+}
+/* rotated handsets with browser bars: the rail column tightens so the roll edge
+   still fits under the instruments without the page scrolling */
+@media (orientation:landscape) and (max-height:360px){
+  .plate.counter .num{font-size:24px}
+  .plate.counter .lbl{font-size:9px}
+  .instr{gap:5px}
+  .irow .val{font-size:13px}
+  .vfbox .status{padding-bottom:0}
+  .strip{padding:5px 0}
+  .strip::before,.strip::after{display:none}
 }

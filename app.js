@@ -880,7 +880,10 @@ function renderViewfinder(){
     const pageW = Math.max(120, Math.min(innerWidth, 560) - 52);
     const housing = stage.parentElement;
     const stripEl = document.querySelector('.strip');
-    if (stripEl && stripEl.offsetParent !== null){
+    /* landscape hands the composition to the rail grid (the face is display:contents
+       there), so the portrait room claim must not touch the housing at all */
+    const railLayout = matchMedia('(orientation: landscape)').matches;
+    if (stripEl && stripEl.offsetParent !== null && !railLayout){
       // Room is measured from stable layout facts — nothing between the housing top and the
       // viewport bottom resizes together with the housing — so this converges in one frame
       // instead of oscillating (the old slack-added-to-current-height loop could not tell
@@ -943,15 +946,17 @@ function renderViewfinder(){
     const housing = stage.parentElement;
     if (housing.style.width) { housing.style.width = ''; housing.style.marginInline = ''; }   // a portrait narrowing must not survive the rotation
     if (housing.style.height) housing.style.height = '';   // nor may the portrait housing claim
-    const cs = getComputedStyle(housing);
-    const availW = (housing.clientWidth || 320) - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
-    const w = Math.max(120, Math.min(availW, Math.round(landscapeRoom() * box)));
+    /* the face is display:contents in the rail, so the column width is what CSS leaves the
+       glass: on entering the rotation, clear the inline size once and measure the column */
+    if (!railMeasured){ stage.style.width = ''; stage.style.height = ''; railMeasured = true; }
+    const colW = stage.offsetWidth || 320;
+    const w = Math.max(120, Math.min(colW, Math.round(landscapeRoom() * box)));
     const h = Math.max(96, Math.round(w / box));
     if (Math.abs(stage.offsetWidth - w) > 1 || Math.abs(stage.offsetHeight - h) > 1){
       stage.style.width = w + 'px';
       stage.style.height = h + 'px';
     }
-  }
+  } else railMeasured = false;
   const cw = previewW, ch = Math.max(2, Math.round(previewW / box));
   if (vf.width !== cw || vf.height !== ch){ vf.width = cw; vf.height = ch; }
   /* the finder marks sit on the picture, not on the housing: the overlay covers exactly the
@@ -961,6 +966,7 @@ function renderViewfinder(){
   engine.process(src, sw, sh);
 }
 let frameMs = 16, previewW = 640;
+let railMeasured = false;   // rail layout: whether the glass column has been measured once per rotation
 function loop(){
   const t0 = performance.now();
   renderViewfinder();
